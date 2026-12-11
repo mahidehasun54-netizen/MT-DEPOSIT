@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MT SMM ZONE — Ultra Deposit Portal</title>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #03050c;
+      --card-bg: rgba(11, 16, 30, 0.90);
+      --card-inner: rgba(18, 25, 46, 0.78);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8b5cf6;
+      --neon-pink: #ec4899;
+      --neon-gold: #fbbf24;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Luxury Background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(236, 72, 153, 0.12), transparent 45%),
+        #03050c;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.4;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 200px; height: 200px; background: var(--neon-cyan); top: -60px; left: -50px; }
+    .orb-2 { width: 230px; height: 230px; background: var(--neon-purple); bottom: -70px; right: -50px; animation-delay: -5s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, 24px) scale(1.1); }
+    }
+
+    /* Compact Persistent Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(5, 8, 18, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-info h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #ffffff 10%, var(--neon-cyan) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-info span {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--neon-cyan);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* User Profile Pill (Top Corner) */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.14);
+      max-width: 165px;
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neon-cyan);
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-meta {
+      overflow: hidden;
+    }
+
+    .user-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .user-id-tag {
+      font-size: 9px;
+      color: var(--text-muted);
+      line-height: 1.1;
+    }
+
+    /* Main Container - Optimized for Mobile Screen Fit */
+    .container {
+      max-width: 440px;
+      margin: 10px auto 0;
+      padding: 0 12px 14px;
+    }
+
+    /* Compact Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .step-dot {
+      height: 4px;
+      width: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: all 0.35s ease;
+    }
+
+    .step-dot.active {
+      width: 44px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
+    }
+
+    .step-dot.done {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Animated Glowing Card */
+    .glow-card-wrap {
+      position: relative;
+      border-radius: 22px;
+      padding: 1.8px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      background-size: 300% 300%;
+      animation: borderGlow 5s ease infinite;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.15), 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glow-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 20px;
+      padding: 16px 15px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Typography & Badges */
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--neon-cyan);
+      margin-bottom: 10px;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      background: linear-gradient(90deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .min-badge {
+      color: var(--neon-gold);
+      font-size: 10.5px;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    .amount-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(6, 10, 22, 0.92);
+      border: 1.5px solid rgba(0, 240, 255, 0.38);
+      border-radius: 14px;
+      padding: 2px 14px;
+      transition: all 0.25s ease;
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.05);
+    }
+
+    .amount-input-box:focus-within {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.08);
+    }
+
+    .currency-symbol {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      margin-right: 8px;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    .premium-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 0;
+    }
+
+    .premium-input::placeholder {
+      color: rgba(148, 163, 184, 0.42);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .premium-input.text-input {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 10px 0;
+    }
+
+    /* Quick Amount Chips */
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 8px 4px;
+      border-radius: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover, .chip-btn.selected {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00d2ff 0%, #7c3aed 100%);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(0, 210, 255, 0.32);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      45%, 100% { left: 150%; }
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Action Bar (Back & Amount Change) */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+    }
+
+    .amount-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      cursor: pointer;
+    }
+
+    /* Payment Method Grid (Step 2) */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .method-card {
+      position: relative;
+      background: var(--card-inner);
+      border-radius: 16px;
+      padding: 14px 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .method-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at top, var(--m-glow, rgba(0,240,255,0.25)), transparent 75%);
+    }
+
+    .method-card:hover, .method-card:active {
+      transform: translateY(-2px);
+      border-color: var(--m-color, var(--neon-cyan));
+      box-shadow: 0 0 20px var(--m-glow, rgba(0, 240, 255, 0.28));
+    }
+
+    .method-card:hover::before {
+      opacity: 1;
+    }
+
+    .method-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      padding: 5px;
+      box-shadow: 0 0 15px var(--m-glow, rgba(255,255,255,0.1));
+    }
+
+    .method-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .method-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .method-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* STEP 3 COMPACT ZERO-SCROLL DESIGN */
+    .selected-gateway-banner {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 9px;
+      box-shadow: 0 0 18px var(--active-glow, rgba(0, 240, 255, 0.14));
+    }
+
+    .selected-gateway-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .selected-gateway-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .selected-gateway-info h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .selected-gateway-info p {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Compact Number Copy Box */
+    .number-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(5, 9, 20, 0.92);
+      border: 1.5px dashed rgba(0, 240, 255, 0.45);
+      margin-bottom: 9px;
+    }
+
+    .number-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 600;
+    }
+
+    .number-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+      line-height: 1.2;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--neon-cyan), #3b82f6);
+      color: #030712;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Compact Bengali Rules Box (Fits on 1 Mobile Screen) */
+    .rules-box {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: rgba(251, 191, 36, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 13px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+
+    .rules-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rules-list {
+      list-style: none;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: #e2e8f0;
+    }
+
+    .rules-list li {
+      position: relative;
+      padding-left: 13px;
+      margin-bottom: 2.5px;
+    }
+
+    .rules-list li::before {
+      content: '•';
+      position: absolute;
+      left: 2px;
+      color: #fbbf24;
+      font-weight: bold;
+    }
+
+    .disclaimer-note {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(251, 191, 36, 0.25);
+      font-size: 11px;
+      line-height: 1.32;
+      color: #fda4af;
+      font-weight: 500;
+    }
+
+    /* Success Screen */
+    .success-icon-wrap {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      margin: 4px auto 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.4);
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .summary-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 14px 0 16px;
+      text-align: left;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .summary-row span:last-child {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Errors & Toast */
+    .error-msg {
+      font-size: 11.5px;
+      color: #fb7185;
+      margin-top: 4px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(12, 18, 36, 0.96);
+      border: 1px solid var(--neon-cyan);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(148, 163, 184, 0.5);
+      letter-spacing: 1px;
+    }
+
+    /* Extra tight scaling for small height phones (< 670px) */
+    @media (max-height: 670px) {
+      .container { margin-top: 6px; }
+      .stepper { margin-bottom: 7px; }
+      .glow-card { padding: 12px 13px; }
+      .selected-gateway-banner, .number-box, .rules-box { margin-bottom: 7px; }
+      .input-group { margin-bottom: 9px; }
+      .btn-primary { padding: 11px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Persistent Top Header -->
+  <header class="top-header">
+    <div class="brand-box">
+      <div class="brand-logo" id="brandLogoBox">MT</div>
+      <div class="brand-info">
+        <h1>MT SMM ZONE</h1>
+        <span>Ultra Deposit Panel</span>
+      </div>
+    </div>
+
+    <div class="user-pill">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-meta">
+        <div class="user-name" id="userName">Loading...</div>
+        <div class="user-id-tag" id="userIdTag">ID: ---</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stepper -->
+    <div class="stepper">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+      <div class="step-dot" id="dot4"></div>
+    </div>
+
+    <!-- Master Glowing Card -->
+    <div class="glow-card-wrap">
+      <div class="glow-card">
+
+        <!-- ================= STEP 1: ENTER AMOUNT ================= -->
+        <section class="screen active" id="screen1">
+          <div class="card-badge">
+            <span class="pulse-dot"></span> Instant Auto Gateway
+          </div>
+          <h2 class="card-title">Deposit Funds</h2>
+          <p class="card-subtitle">Enter the amount you wish to add to your MT SMM ZONE wallet.</p>
+
+          <div class="input-group">
+            <div class="input-label">
+              <span>Deposit Amount (BDT)</span>
+              <span class="min-badge">Min: ৳10</span>
+            </div>
+            <div class="amount-input-box">
+              <span class="currency-symbol">৳</span>
+              <input
+                type="number"
+                id="amountInput"
+                class="premium-input"
+                placeholder="100"
+                min="10"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="error-msg" id="amountError">Minimum deposit amount is ৳10 BDT.</div>
+          </div>
+
+          <div class="quick-amounts">
+            <button type="button" class="chip-btn" onclick="setQuickAmount(50, this)">৳50</button>
+            <button type="button" class="chip-btn" onclick="setQuickAmount(100, this)">৳100</button>
+            <button type="button" class="chip-btn" onclick="setQuickAmount(500, this)">৳500</button>
+            <button type="button" class="chip-btn" onclick="setQuickAmount(1000, this)">৳1000</button>
+          </div>
+
+          <button type="button" class="btn-primary" onclick="goToMethods()">
+            Next Step
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- ================= STEP 2: SELECT METHOD ================= -->
+        <section class="screen" id="screen2">
+          <div class="action-bar">
+            <button type="button" class="mini-btn" onclick="goToStep(1)">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Back
+            </button>
+
+            <div class="amount-pill" onclick="goToStep(1)" title="Click to change amount">
+              <span>Amount: ৳<strong id="displayAmountStep2">0</strong></span>
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="card-title">Select Payment Method</h2>
+          <p class="card-subtitle">Choose your preferred mobile banking wallet to proceed.</p>
+
+          <div class="method-grid">
+            <div class="method-card" style="--m-color: #E2136E; --m-glow: rgba(226, 19, 110, 0.35);" onclick="selectMethod('bkash')">
+              <div class="method-icon-wrap" id="icon-bkash"></div>
+              <div class="method-name">bKash</div>
+              <div class="method-tag">Send Money</div>
+            </div>
+
+            <div class="method-card" style="--m-color: #F7941D; --m-glow: rgba(247, 148, 29, 0.35);" onclick="selectMethod('nagad')">
+              <div class="method-icon-wrap" id="icon-nagad"></div>
+              <div class="method-name">Nagad</div>
+              <div class="method-tag">Send Money</div>
+            </div>
+
+            <div class="method-card" style="--m-color: #A855F7; --m-glow: rgba(168, 85, 247, 0.35);" onclick="selectMethod('rocket')">
+              <div class="method-icon-wrap" id="icon-rocket"></div>
+              <div class="method-name">Rocket</div>
+              <div class="method-tag">Send Money</div>
+            </div>
+
+            <div class="method-card" style="--m-color: #00A8E8; --m-glow: rgba(0, 168, 232, 0.35);" onclick="selectMethod('upay')">
+              <div class="method-icon-wrap" id="icon-upay"></div>
+              <div class="method-name">Upay</div>
+              <div class="method-tag">Send Money</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= STEP 3: ZERO-SCROLL PAYMENT & TRXID ================= -->
+        <section class="screen" id="screen3">
+          <div class="action-bar">
+            <button type="button" class="mini-btn" onclick="goToStep(2)">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Back
+            </button>
+
+            <div class="amount-pill" onclick="goToStep(1)">
+              <span>Pay: ৳<strong id="displayAmountStep3">0</strong></span>
+              <span style="font-size:10px; opacity:0.85;">(Change)</span>
+            </div>
+          </div>
+
+          <!-- Selected Gateway Header -->
+          <div class="selected-gateway-banner" id="gatewayBanner">
+            <div class="selected-gateway-icon" id="selectedGatewayIcon"></div>
+            <div class="selected-gateway-info">
+              <h3 id="selectedGatewayTitle">bKash Payment</h3>
+              <p id="selectedGatewaySub">Send Money to the official number below</p>
+            </div>
+          </div>
+
+          <!-- Admin Number + Copy -->
+          <div class="number-box">
+            <div>
+              <div class="number-label" id="accountTypeLabel">Official Personal Number</div>
+              <div class="number-value" id="adminNumberDisplay">01700000000</div>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyAdminNumber()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              COPY
+            </button>
+          </div>
+
+          <!-- Compact Bengali Rules Box -->
+          <div class="rules-box">
+            <div class="rules-title">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              টাকা পাঠানোর নিয়মাবলী (Rules):
+            </div>
+            <ul class="rules-list" id="dynamicRulesList"></ul>
+            <div class="disclaimer-note">
+              ⚠️ সতর্কতা: ভুল নাম্বারে টাকা পাঠালে, ভুয়া বা ভুল TrxID দিলে কিংবা নিয়ম না মানলে অ্যাডমিন দায়ী থাকবে না।
+            </div>
+          </div>
+
+          <!-- Transaction ID Input (Visible without scrolling) -->
+          <div class="input-group">
+            <div class="input-label">
+              <span>Transaction ID (TrxID)</span>
+              <span style="color: var(--neon-cyan); font-size: 10px;">Required</span>
+            </div>
+            <div class="amount-input-box">
+              <input
+                type="text"
+                id="trxInput"
+                class="premium-input text-input"
+                placeholder="Enter TrxID (e.g. 9HG7K2M4P1)"
+                autocomplete="off"
+              />
+            </div>
+            <div class="error-msg" id="trxError">Please enter a valid Transaction ID.</div>
+          </div>
+
+          <button type="button" class="btn-primary" id="confirmBtn" onclick="confirmDeposit()">
+            Confirm Deposit
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- ================= STEP 4: SUCCESS ================= -->
+        <section class="screen" id="screen4" style="text-align: center;">
+          <div class="success-icon-wrap">
+            <svg width="34" height="34" fill="none" stroke="#10b981" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+
+          <h2 class="card-title" style="background: none; -webkit-text-fill-color: #10b981; color: #10b981;">
+            Deposit Request Submitted!
+          </h2>
+          <p class="card-subtitle" style="margin-bottom: 8px;">
+            Your deposit request has been received successfully. Please wait <strong>5 to 10 minutes</strong> for confirmation.
+          </p>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Payment Method</span>
+              <span id="sumMethod">bKash</span>
+            </div>
+            <div class="summary-row">
+              <span>Deposit Amount</span>
+              <span id="sumAmount" style="color: var(--neon-cyan);">৳0 BDT</span>
+            </div>
+            <div class="summary-row">
+              <span>Transaction ID</span>
+              <span id="sumTrx">---</span>
+            </div>
+            <div class="summary-row">
+              <span>Status</span>
+              <span style="color: #fbbf24;">Pending Verification</span>
+            </div>
+          </div>
+
+          <div class="btn-stack">
+            <button type="button" class="btn-primary" onclick="resetApp()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              Deposit Again
+            </button>
+            <button type="button" class="btn-secondary" onclick="closeMiniApp()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+              </svg>
+              Exit App
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="footer-brand">MT SMM ZONE • SECURED DEPOSIT GATEWAY</div>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // =========================================================================
+    // ⚙️ CONFIGURATION (এখানে আপনার বট টোকেন, চ্যাট আইডি, নাম্বার ও ছবির লিংক বসান)
+    // =========================================================================
+    const CONFIG = {
+      // আপনার MT SMM ZONE এর লোগো ছবির লিংক (ফাঁকা "" রাখলে ডিফল্ট MT দেখাবে)
+      BRAND_LOGO_URL: "https://tlnk.top/file/AgACAgUAAxkBAAEN5QABaxwEjq1RhTo30k8zWE9_6xQQ9VYAAigVaxuloeFUMIEt4vzgyfwBAAMCAAN5AAM9BA?name=photo.jpg&type=image%2Fjpeg",
+
+      // @BotFather থেকে পাওয়া বট টোকেন ও আপনার টেলিগ্রাম আইডি
+      BOT_TOKEN: "9042569383:AAGzbH5mUp2D_BtjtNP7ZBaa7G8xNkqpyrg",
+      ADMIN_CHAT_ID: "9019549954",
+
+      METHODS: {
+        bkash: {
+          name: "bKash",
+          logoUrl: "https://tlnk.top/file/AgACAgUAAxkBAAEN5QNrHAU-7FFoGPNDjkn3YlW4hf8brgACYBdrGxF_0Vb24ICNrPceHgEAAwIAA3gAAz0E?name=photo.jpg&type=image%2Fjpeg", // এখানে বিকাশ লোগোর ছবির লিংক দিন (যেমন: "https://.../bkash.png")
+          number: "01806280843", // আপনার বিকাশ নাম্বার
+          type: "bKash Personal (Send Money)",
+          color: "#E2136E",
+          glow: "rgba(226, 19, 110, 0.35)",
+          rules: [
+            "বিকাশ অ্যাপ থেকে <b>Send Money</b> করে উপরের নাম্বারে টাকা পাঠান।",
+            "টাকা পাঠিয়ে প্রাপ্ত <b>TrxID</b> নিচের বক্সে লিখে কনফার্ম করুন।"
+          ]
+        },
+        nagad: {
+          name: "Nagad",
+          logoUrl: "https://tlnk.top/file/AgACAgUAAxkBAAEN5QZrHAU-60c-y4XgF3Zi5g6lMT4V1QACLBVrG6Wh4VSaGo8EASna-QEAAwIAA3gAAz0E?name=photo.jpg&type=image%2Fjpeg", // এখানে নগদ লোগোর ছবির লিংক দিন
+          number: "01806280843", // আপনার নগদ নাম্বার
+          type: "Nagad Personal (Send Money)",
+          color: "#F7941D",
+          glow: "rgba(247, 148, 29, 0.35)",
+          rules: [
+            "নগদ অ্যাপ থেকে <b>Send Money</b> করে উপরের নাম্বারে টাকা পাঠান।",
+            "সফল হওয়ার পর <b>TrxID</b> কপি করে নিচে বসিয়ে কনফার্ম করুন।"
+          ]
+        },
+        rocket: {
+          name: "Rocket",
+          logoUrl: "https://tlnk.top/file/AgACAgUAAxkBAAEN5Q9rHAV13i180HDuigjxUrbe_XvwpQACLRVrG6Wh4VRuth8NHxC2YgEAAwIAA3gAAz0E?name=photo.jpg&type=image%2Fjpeg", // এখানে রকেট লোগোর ছবির লিংক দিন
+          number: "01806280843", // আপনার রকেট নাম্বার
+          type: "Rocket Personal (Send Money)",
+          color: "#A855F7",
+          glow: "rgba(168, 85, 247, 0.35)",
+          rules: [
+            "রকেট অ্যাপ থেকে <b>Send Money</b> করে সঠিক অ্যামাউন্ট পাঠান।",
+            "মেসেজ থেকে <b>Transaction ID</b> সংগ্রহ করে নিচে দিয়ে কনফার্ম করুন।"
+          ]
+        },
+        upay: {
+          name: "Upay",
+          logoUrl: "https://tlnk.top/file/AgACAgUAAxkBAAEN5RJrHAXqGiturci4ApBxwUUsdAYUQwACLhVrG6Wh4VSqvuHY0XfOVQEAAwIAA20AAz0E?name=photo.jpg&type=image%2Fjpeg", // এখানে উপায় লোগোর ছবির লিংক দিন
+          number: "01586025774", // আপনার উপায় নাম্বার
+          type: "Upay Personal (Send Money)",
+          color: "#00A8E8",
+          glow: "rgba(0, 168, 232, 0.35)",
+          rules: [
+            "উপায় অ্যাপ থেকে <b>Send Money</b> করে উপরের নাম্বারে টাকা পাঠান।",
+            "লেনদেনের <b>TrxID</b> নিচের ঘরে বসিয়ে Confirm বাটনে ক্লিক করুন।"
+          ]
+        }
+      }
+    };
+
+    // Fallback SVG Icons (ছবির লিংক না দিলে বা লোড না হলে এগুলো দেখাবে)
+    const FALLBACK_SVGS = {
+      bkash: `<svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <path d="M24 7L11 21L20 26L24 41L37 23L28 18L24 7Z" fill="#E2136E"/>
+        <path d="M11 21L20 26L16 35L11 21Z" fill="#FF4B91"/>
+        <path d="M24 7L28 18L37 23L24 7Z" fill="#B50B55"/>
+      </svg>`,
+      nagad: `<svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="15" fill="#F7941D"/>
+        <path d="M18 31V17L30 31V17" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      rocket: `<svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8C30 13 33 20 33 28L24 34L15 28C15 20 18 13 24 8Z" fill="#A855F7"/>
+        <circle cx="24" cy="21" r="3.8" fill="#F8FAFC"/>
+        <path d="M19 35L24 41L29 35" stroke="#E879F9" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`,
+      upay: `<svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <path d="M15 16V26C15 31 19 35 24 35C29 35 33 31 33 26V16" stroke="#FFD100" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="24" cy="15" r="3.2" fill="#00A8E8"/>
+      </svg>`
+    };
+
+    // Helper: Render Custom Image with Clean Fallback SVG
+    function renderMethodGraphic(methodKey) {
+      const url = CONFIG.METHODS[methodKey]?.logoUrl?.trim();
+      const fallback = FALLBACK_SVGS[methodKey];
+      if (url) {
+        return `<img src="${escapeHtml(url)}" alt="${methodKey}" onerror="this.parentElement.innerHTML=FALLBACK_SVGS['${methodKey}']" />`;
+      }
+      return fallback;
+    }
+
+    // =========================================================================
+    // 🚀 APP LOGIC
+    // =========================================================================
+    const tg = window.Telegram?.WebApp;
+    let depositAmount = 0;
+    let selectedMethodKey = null;
+    let currentUser = {
+      id: "N/A",
+      first_name: "Guest",
+      last_name: "User",
+      username: "",
+      photo_url: ""
+    };
+
+    function initApp() {
+      // Set Brand Logo Image if provided
+      const brandBox = document.getElementById("brandLogoBox");
+      if (CONFIG.BRAND_LOGO_URL && CONFIG.BRAND_LOGO_URL.trim() !== "") {
+        brandBox.innerHTML = `<img src="${escapeHtml(CONFIG.BRAND_LOGO_URL.trim())}" alt="MT SMM ZONE" onerror="this.parentElement.textContent='MT'" />`;
+      }
+
+      // Render Method Boxes (Custom Images or Fallbacks)
+      Object.keys(CONFIG.METHODS).forEach(key => {
+        const el = document.getElementById(`icon-${key}`);
+        if (el) el.innerHTML = renderMethodGraphic(key);
+      });
+
+      // Telegram SDK Setup
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        try {
+          tg.setHeaderColor('#03050c');
+          tg.setBackgroundColor('#03050c');
+        } catch (e) {}
+
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+          currentUser = tg.initDataUnsafe.user;
+        }
+      }
+
+      // User Profile Header
+      const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ").trim() || "Telegram User";
+      document.getElementById("userName").textContent = fullName;
+      document.getElementById("userIdTag").textContent = `ID: ${currentUser.id}`;
+
+      const avatarEl = document.getElementById("userAvatar");
+      if (currentUser.photo_url) {
+        avatarEl.innerHTML = `<img src="${currentUser.photo_url}" alt="Avatar" onerror="this.parentElement.textContent='${fullName.charAt(0).toUpperCase()}'" />`;
+      } else {
+        avatarEl.textContent = fullName.charAt(0).toUpperCase();
+      }
+    }
+
+    function haptic(type = "light") {
+      try {
+        if (tg?.HapticFeedback) {
+          if (type === "success" || type === "error") {
+            tg.HapticFeedback.notificationOccurred(type);
+          } else {
+            tg.HapticFeedback.impactOccurred(type);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function setQuickAmount(val, btnEl) {
+      haptic("light");
+      document.getElementById("amountInput").value = val;
+      document.getElementById("amountError").style.display = "none";
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function goToStep(stepNumber) {
+      haptic("light");
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(`screen${stepNumber}`).classList.add("active");
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        dot.classList.remove("active", "done");
+        if (i < stepNumber) dot.classList.add("done");
+        else if (i === stepNumber) dot.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToMethods() {
+      const val = parseFloat(document.getElementById("amountInput").value);
+      const errEl = document.getElementById("amountError");
+
+      if (isNaN(val) || val < 10) {
+        haptic("error");
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      depositAmount = val;
+      document.getElementById("displayAmountStep2").textContent = depositAmount;
+      document.getElementById("displayAmountStep3").textContent = depositAmount;
+      goToStep(2);
+    }
+
+    function selectMethod(methodKey) {
+      selectedMethodKey = methodKey;
+      const method = CONFIG.METHODS[methodKey];
+
+      const banner = document.getElementById("gatewayBanner");
+      banner.style.setProperty("--active-glow", method.glow);
+      banner.style.borderColor = method.color;
+
+      document.getElementById("selectedGatewayIcon").innerHTML = renderMethodGraphic(methodKey);
+      document.getElementById("selectedGatewayTitle").textContent = `${method.name} Payment`;
+      document.getElementById("selectedGatewaySub").textContent = method.type;
+
+      document.getElementById("accountTypeLabel").textContent = method.type;
+      document.getElementById("adminNumberDisplay").textContent = method.number;
+
+      const rulesList = document.getElementById("dynamicRulesList");
+      rulesList.innerHTML = method.rules.map(rule => `<li>${rule}</li>`).join("");
+
+      document.getElementById("trxError").style.display = "none";
+      goToStep(3);
+    }
+
+    function copyAdminNumber() {
+      const num = document.getElementById("adminNumberDisplay").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(() => {
+          haptic("success");
+          showToast(`Copied: ${num}`);
+        }).catch(() => fallbackCopy(num));
+      } else {
+        fallbackCopy(num);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        haptic("success");
+        showToast(`Copied: ${text}`);
+      } catch (e) {
+        showToast("Number: " + text);
+      }
+      document.body.removeChild(temp);
+    }
+
+    async function confirmDeposit() {
+      const trxInput = document.getElementById("trxInput");
+      const trxId = trxInput.value.trim();
+      const trxError = document.getElementById("trxError");
+      const confirmBtn = document.getElementById("confirmBtn");
+
+      if (trxId.length < 4) {
+        haptic("error");
+        trxError.style.display = "block";
+        return;
+      }
+
+      trxError.style.display = "none";
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "PROCESSING...";
+
+      const method = CONFIG.METHODS[selectedMethodKey];
+      const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ").trim() || "Unknown";
+      const usernameStr = currentUser.username ? `@${currentUser.username}` : "No Username";
+      const timeStr = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka" });
+
+      const botMessage =
+`💎 <b>NEW DEPOSIT REQUEST — MT SMM ZONE</b> 💎
+
+👤 <b>User:</b> <a href="tg://user?id=${currentUser.id}">${escapeHtml(fullName)}</a>
+🔗 <b>Username:</b> ${escapeHtml(usernameStr)}
+🆔 <b>User ID:</b> <code>${currentUser.id}</code>
+
+💳 <b>Method:</b> ${method.name}
+💰 <b>Amount:</b> <b>৳${depositAmount} BDT</b>
+🧾 <b>TrxID:</b> <code>${escapeHtml(trxId)}</code>
+📱 <b>Sent To:</b> <code>${method.number}</code>
+
+🕒 <b>Time:</b> ${timeStr}`;
+
+      try {
+        if (CONFIG.BOT_TOKEN && !CONFIG.BOT_TOKEN.includes("YOUR_TELEGRAM_BOT_TOKEN")) {
+          await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: CONFIG.ADMIN_CHAT_ID,
+              text: botMessage,
+              parse_mode: "HTML"
+            })
+          });
+        }
+      } catch (err) {
+        console.error("Bot send error:", err);
+      }
+
+      document.getElementById("sumMethod").textContent = method.name;
+      document.getElementById("sumAmount").textContent = `৳${depositAmount} BDT`;
+      document.getElementById("sumTrx").textContent = trxId;
+
+      haptic("success");
+      confirmBtn.disabled = false;
+      confirmBtn.innerHTML = `Confirm Deposit <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+      goToStep(4);
+    }
+
+    function escapeHtml(text) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return String(text).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function resetApp() {
+      document.getElementById("amountInput").value = "";
+      document.getElementById("trxInput").value = "";
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+      depositAmount = 0;
+      selectedMethodKey = null;
+      goToStep(1);
+    }
+
+    function closeMiniApp() {
+      haptic("medium");
+      if (tg) {
+        tg.close();
+      } else {
+        showToast("Works inside Telegram Mini App.");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
